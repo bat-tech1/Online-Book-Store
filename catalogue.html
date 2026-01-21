@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Catalogue</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="content">
+
+<h3>Catalogue</h3>
+
+
+<!-- BOOK TABLE -->
+<div style="float:right; width:75%;">
+
+<table border="1">
+<tr>
+    <th>Cover</th>
+    <th>Details</th>
+    <th>Price</th>
+    <th>Cart</th>
+</tr>
+
+<!-- CSE BOOKS -->
+<tr class="book" data-dept="CSE">
+    <td><img src="images/ai.jpg" width="110px"></td>
+    <td>
+        Book: Artificial Intelligence <br>
+        Author: Winston<br>
+        Publisher: Wiley
+    </td>
+    <td>$40.5</td>
+    <td>
+        <img src="images/addcart.jpeg" width="150px"
+        onclick="addToCart('Artificial Intelligence',40.5)">
+    </td>
+</tr>
+
+<tr class="book" data-dept="CSE">
+    <td><img src="images/java.jpg" width="110px"></td>
+    <td>
+        Book: Java 2<br>
+        Author: Watson<br>
+        Publisher: BPB
+    </td>
+    <td>$35.5</td>
+    <td>
+        <img src="images/addcart.jpeg" width="150px"
+        onclick="addToCart('Java 2',35.5)">
+    </td>
+</tr>
+
+<!-- ECE BOOKS -->
+<tr class="book" data-dept="ECE">
+    <td><img src="images/book3.jpg" width="110px"></td>
+    <td>
+        Book: Digital Electronics<br>
+        Author: Morris Mano<br>
+        Publisher: Pearson
+    </td>
+    <td>$38</td>
+    <td>
+        <img src="images/addcart.jpeg" width="150px"
+        onclick="addToCart('Digital Electronics',38)">
+    </td>
+</tr>
+
+<tr class="book" data-dept="ECE">
+    <td><img src="images/book4.jpg" width="110px"></td>
+    <td>
+        Book: Signals and Systems<br>
+        Author: Oppenheim<br>
+        Publisher: McGraw Hill
+    </td>
+    <td>$42</td>
+    <td>
+        <img src="images/addcart.jpeg" width="150px"
+        onclick="addToCart('Signals and Systems',42)">
+    </td>
+</tr>
+
+<!-- EEE BOOKS -->
+<tr class="book" data-dept="EEE">
+    <td><img src="images/book5.jpg" width="110px"></td>
+    <td>
+        Book: Electrical Machines<br>
+        Author: P.S. Bimbhra<br>
+        Publisher: Khanna
+    </td>
+    <td>$39</td>
+    <td>
+        <img src="images/addcart.jpeg" width="150px"
+        onclick="addToCart('Electrical Machines',39)">
+    </td>
+</tr>
+
+<tr class="book" data-dept="EEE">
+    <td><img src="images/book6.jpg" width="110px"></td>
+    <td>
+        Book: Power Systems<br>
+        Author: Stevenson<br>
+        Publisher: Wiley
+    </td>
+    <td>$41</td>
+    <td>
+        <img src="images/addcart.jpeg" width="150px"
+        onclick="addToCart('Power Systems',41)">
+    </td>
+</tr>
+
+<!-- CIVIL BOOKS -->
+<tr class="book" data-dept="CIVIL">
+    <td><img src="images/book7.jpg" width="110px"></td>
+    <td>
+        Book: Structural Analysis<br>
+        Author: C.S. Reddy<br>
+        Publisher: Tata McGraw Hill
+    </td>
+    <td>$36</td>
+    <td>
+        <img src="images/addcart.jpeg" width="150px"
+        onclick="addToCart('Structural Analysis',36)">
+    </td>
+</tr>
+
+<tr class="book" data-dept="CIVIL">
+    <td><img src="images/book8.jpg" width="110px"></td>
+    <td>
+        Book: Fluid Mechanics<br>
+        Author: Fox & McDonald<br>
+        Publisher: Wiley
+    </td>
+    <td>$37</td>
+    <td>
+        <img src="images/addcart.jpeg" width="150px"
+        onclick="addToCart('Fluid Mechanics',37)">
+    </td>
+</tr>
+
+</table>
+</div>
+
+<script>
+    function addToCart(title, price) {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        cart.push({ title, price });
+        localStorage.setItem("cart", JSON.stringify(cart));
+        alert("Book added to cart");
+    }
+    
+    // read dept from URL and filter automatically
+    function filterFromURL() {
+        let params = new URLSearchParams(window.location.search);
+        let dept = params.get("dept");
+    
+        if (!dept) return;
+    
+        let books = document.getElementsByClassName("book");
+        for (let i = 0; i < books.length; i++) {
+            if (books[i].dataset.dept === dept) {
+                books[i].style.display = "";
+            } else {
+                books[i].style.display = "none";
+            }
+        }
+    }
+    
+    window.onload = filterFromURL;
+    </script>
+    
+</body>
+</html>

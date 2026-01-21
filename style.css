@@ -1,0 +1,80 @@
+body {
+    background-image: url("images/bg.jpg");
+    font-family: Arial;
+    margin: 0;
+}
+
+/* TOP SECTION */
+.top {
+    background-color: #f2b27b;
+    padding: 15px;
+    text-align: center;
+}
+
+.logo {
+    width: 60px;
+    vertical-align: middle;
+}
+
+.title {
+    font-size: 26px;
+    font-weight: bold;
+    margin-left: 10px;
+}
+
+/* NAV LINKS */
+.top a {
+    margin: 0 10px;
+    font-weight: bold;
+}
+
+/* MAIN LAYOUT */
+.main {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+/* LEFT SIDEBAR */
+.left {
+    width: 20%;
+    background-color: #ffe5cc;
+    padding: 20px;
+    text-align: center;
+}
+
+/* RIGHT CONTENT */
+.content {
+    width: 60%;
+    background-color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+/* TABLE CENTERING */
+table {
+    margin: auto;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px;
+    text-align: center;
+}
+
+/* FORM CENTERING */
+form {
+    display: inline-block;
+    text-align: left;
+    margin-top: 20px;
+}
+
+/* LINKS */
+a {
+    color: blue;
+    text-decoration: none;
+}
+
+a:hover {
+    color: red;
+}
